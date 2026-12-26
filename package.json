@@ -5,7 +5,7 @@
   "main": "electron/main.js",
   "scripts": {
     "start": "electron .",
-    "build:win": "electron-builder --win portable nsis --publish never",
+    "build:win": "electron-builder --win nsis --publish never",
     "build:mac": "electron-builder --mac dmg --publish never",
     "build:linux": "electron-builder --linux AppImage --publish never"
   },
@@ -21,23 +21,42 @@
   "build": {
     "appId": "com.khatapro.offline",
     "productName": "KhataPro Offline",
+    "directories": {
+      "output": "dist"
+    },
     "files": [
       "www/**/*",
-      "electron/**/*"
+      "electron/**/*",
+      "icon.png"
     ],
+    "publish": null,
     "win": {
+      "icon": "icon.png",
       "target": [
-        "nsis",
-        "portable"
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
       ]
     },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "KhataPro Offline",
+      "deleteAppDataOnUninstall": false
+    },
     "mac": {
+      "icon": "icon.png",
       "target": "dmg"
     },
     "linux": {
+      "icon": "icon.png",
       "target": "AppImage"
-    },
-    "publish": null
+    }
   },
   "author": "KhataPro Offline"
 }
