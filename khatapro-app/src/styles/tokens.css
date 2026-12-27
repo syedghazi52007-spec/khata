@@ -1,0 +1,43 @@
+:root {
+  --bg-base: #dce8f6;
+  --glass: rgba(255, 255, 255, 0.56);
+  --glass-strong: rgba(255, 255, 255, 0.76);
+  --glass-soft: rgba(255, 255, 255, 0.44);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --line: rgba(148, 163, 184, 0.24);
+  --line-strong: rgba(148, 163, 184, 0.36);
+
+  --text: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --blue: #2563eb;
+  --blue-deep: #1e3a8a;
+  --blue-soft: rgba(219, 234, 254, 0.85);
+  --blue-wash: rgba(239, 246, 255, 0.78);
+  --danger: #dc2626;
+  --danger-soft: rgba(254, 226, 226, 0.85);
+  --wa: #16a34a;
+
+  --shadow-3d:
+    0 16px 36px -14px rgba(30, 58, 138, 0.14),
+    0 4px 12px -4px rgba(15, 23, 42, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --shadow-3d-sm:
+    0 6px 14px -6px rgba(30, 58, 138, 0.10),
+    0 2px 4px -1px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  --shadow-btn-blue:
+    0 10px 20px -8px rgba(37, 99, 235, 0.50),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36);
+  --shadow-modal:
+    0 28px 60px -18px rgba(15, 23, 42, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+
+  --r-sm: 11px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 26px;
+
+  --font-sans: Arial, "Helvetica Neue", Helvetica, sans-serif;
+}

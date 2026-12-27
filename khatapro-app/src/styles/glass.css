@@ -1,0 +1,62 @@
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-3d);
+  padding: 20px;
+  min-width: 0;
+  transition: box-shadow 0.18s ease, transform 0.14s ease;
+}
+
+.glass:hover {
+  box-shadow: 0 20px 40px -14px rgba(30, 58, 138, 0.17), 0 6px 14px -4px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255,255,255,0.98);
+}
+
+.kpi-lite {
+  background: var(--glass);
+  backdrop-filter: blur(20px) saturate(155%);
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-3d-sm);
+  padding: 14px 16px;
+}
+
+.shop-card-3d {
+  position: relative;
+  border-radius: 20px;
+  padding: 18px;
+  color: #fff;
+  background:
+    radial-gradient(240px 140px at 88% 12%, rgba(147, 197, 253, 0.48), transparent 65%),
+    linear-gradient(135deg, #1e40af 0%, #2563eb 52%, #3b82f6 100%);
+  box-shadow: 0 18px 32px -12px rgba(30, 58, 138, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  overflow: hidden;
+  min-height: 152px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.shop-card-3d::before {
+  content: "";
+  position: absolute;
+  inset: -40% -20% auto -30%;
+  height: 110%;
+  transform: rotate(-14deg);
+  background: linear-gradient(180deg, rgba(255,255,255,0.30) 0%, rgba(255,255,255,0.06) 55%, transparent 100%);
+  pointer-events: none;
+}
+
+.shop-card-3d::after {
+  content: "";
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  right: -35px;
+  bottom: -55px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+}
