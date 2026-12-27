@@ -1,31 +1,39 @@
 {
   "name": "khatapro-offline",
-  "version": "1.0.0",
-  "description": "100% Offline Khata, Billing, Stock, Suppliers & Expense Management System",
+  "version": "2.0.0",
+  "description": "Modular Offline Shop Khata, Billing, Stock, Suppliers, Expenses & Utility Bills App",
+  "author": "KhataPro Offline",
   "main": "electron/main.js",
   "scripts": {
-    "start": "electron .",
-    "build:win": "electron-builder --win nsis --publish never",
-    "build:mac": "electron-builder --mac dmg --publish never",
-    "build:linux": "electron-builder --linux AppImage --publish never"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "desktop:dev": "electron .",
+    "build:win": "vite build && electron-builder --win nsis --publish never",
+    "build:mac": "vite build && electron-builder --mac dmg --publish never",
+    "build:linux": "vite build && electron-builder --linux AppImage --publish never"
   },
   "dependencies": {
     "@capacitor/android": "^6.0.0",
     "@capacitor/cli": "^6.0.0",
-    "@capacitor/core": "^6.0.0"
+    "@capacitor/core": "^6.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
     "electron": "^31.0.0",
-    "electron-builder": "^24.13.3"
+    "electron-builder": "^24.13.3",
+    "vite": "^5.4.0"
   },
   "build": {
     "appId": "com.khatapro.offline",
     "productName": "KhataPro Offline",
     "directories": {
-      "output": "dist"
+      "output": "release"
     },
     "files": [
-      "www/**/*",
+      "dist/**/*",
       "electron/**/*",
       "icon.png"
     ],
@@ -57,6 +65,5 @@
       "icon": "icon.png",
       "target": "AppImage"
     }
-  },
-  "author": "KhataPro Offline"
+  }
 }

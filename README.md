@@ -1,16 +1,27 @@
-# KhataPro Offline — APK & Laptop App Kit
+# KhataPro Offline v2 — Modular React + Vite + Electron + Capacitor
 
-Yeh **100% offline** Khata, Billing (POS), Stock, Suppliers, aur Expense management system hai. Saara data device ke andar locally store hota hai (koi cloud ya internet required nahi).
+Yeh **proper multi-file, modular architecture** project hai (koi single monolithic `index.html` nahi!) jo chhote / low-RAM laptops par bhi tez chalta hai aur **100% empty fresh install** ke sath aata hai.
 
-## Option 1: Direct Use (Zero Install)
-`www/index.html` (ya `khata-pro-offline.html`) ko kisi bhi phone ya laptop par open karein — seedha chalega!
+## Folder Structure
+- `src/data/` — Schema (`makeEmptyState`), constants, localStorage persistence & CSV/JSON exports
+- `src/utils/` — Formatting, EN/UR dual search, khata ledger math, WhatsApp phone normalizer & utility bill regex parser
+- `src/components/` — Icons, Frosted Sidebar, Global Topbar Search, Modal, Toast, Interactive SalesChart, Custom WhatsApp Modal
+- `src/pages/` — Dashboard, Invoice Builder, Customers/Khata, Stock, Suppliers, Utility Bills, Expenses, Bills History, Settings
+- `src/styles/` — Blue & White 3D glassmorphism design tokens & responsive layout
+- `electron/` — Proper installable Windows Desktop App (NSIS installer, single-instance lock, icon, preload)
+- `.github/workflows/` — Auto-build **Android APK** & **Windows Desktop Installer**
 
-## Option 2: GitHub Actions se APK aur Windows `.exe` banana
-1. GitHub par ek **new repository** banayein (e.g. `khatapro-offline`).
-2. Is folder ki saari files (including hidden `.github/` folder) repo mein upload/push karein.
-3. GitHub repo mein **Actions** tab kholein:
-   - **Build Android APK** workflow automatically chalega → finish hone par `KhataPro-Offline-Android-APK` download karein.
-   - **Build Windows Laptop App** workflow chalega → finish hone par `KhataPro-Offline-Windows-EXE` (installer + portable `.exe`) download karein.
+## Local Development (Optional)
+```bash
+npm install
+npm run dev          # Browser dev server
+npm run desktop:dev  # Electron desktop preview
+npm run build        # Production build (dist/)
+npm run build:win    # Build Windows NSIS Desktop Installer
+```
 
-## Data Backup
-Settings → **Download Full JSON Backup** se periodic backup save karte rahein taake phone/laptop change hone par data safely restore ho sake.
+## GitHub Actions (APK + Windows Desktop Installer)
+1. Is folder ki saari files (including `.github/`) apni GitHub repo mein push karein.
+2. **Actions** tab mein:
+   - **Build Android APK** → `KhataPro-Offline-Android-APK`
+   - **Build Windows Desktop App** → `KhataPro-Offline-Desktop-Installer`

@@ -1,7 +1,6 @@
-const { app, BrowserWindow, Menu } = require("electron");
+const { app, BrowserWindow, Menu, shell } = require("electron");
 const path = require("path");
 
-// Keep only one clean app instance open
 const gotLock = app.requestSingleInstanceLock();
 if (!gotLock) {
   app.quit();
@@ -17,26 +16,28 @@ if (!gotLock) {
       minWidth: 420,
       minHeight: 620,
       show: false,
-      backgroundColor: "#eaf1f8",
+      backgroundColor: "#dce8f6",
       title: "KhataPro Offline",
       icon: path.join(__dirname, "..", "icon.png"),
       autoHideMenuBar: true,
       webPreferences: {
+        preload: path.join(__dirname, "preload.js"),
         nodeIntegration: false,
         contextIsolation: true,
         sandbox: true
       }
     });
 
-    mainWindow.loadFile(path.join(__dirname, "..", "www", "index.html"));
-
-    mainWindow.once("ready-to-show", () => {
-      mainWindow.show();
+    mainWindow.webContents.setWindowOpenHandler(({ url }) => {
+      if (url.startsWith("https://wa.me/") || url.startsWith("https://")) {
+        shell.openExternal(url);
+      }
+      return { action: "deny" };
     });
 
-    mainWindow.on("closed", () => {
-      mainWindow = null;
-    });
+    mainWindow.loadFile(path.join(__dirname, "..", "dist", "index.html"));
+    mainWindow.once("ready-to-show", () => mainWindow.show());
+    mainWindow.on("closed", () => { mainWindow = null; });
   }
 
   app.on("second-instance", () => {
