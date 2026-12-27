@@ -9,7 +9,7 @@ const { execSync } = require("child_process");
 
 // IMPORTANT: Paste the EXACT SAME Ed25519 PUBLIC KEY (SPKI Base64) here as in src/config/licenseConfig.js
 // Never put your private key here!
-const PUBLIC_KEY_SPKI_B64 = "REPLACE_WITH_YOUR_ED25519_PUBLIC_KEY_SPKI_BASE64";
+const PUBLIC_KEY_SPKI_B64 = "MCowBQYDK2VwAyEAS8UrE7lH0B8Yo/pwnZzfvOq7oDNJlsMcU7mDMvMrUtM=";
 const ENFORCE_LICENSE = true;
 const DEVICE_SALT = "khatapro-offline-hw-lock-v1";
 

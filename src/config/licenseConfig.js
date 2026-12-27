@@ -5,11 +5,11 @@
 export const LICENSE_CONFIG = {
   // Replace with your deployed Supabase Edge Function URL:
   // Example: "https://abcdefghijklmnop.supabase.co/functions/v1/activate"
-  ACTIVATE_URL: "https://YOUR_PROJECT_REF.supabase.co/functions/v1/activate",
+  ACTIVATE_URL: "https://wngixrjvzycwewnmjnmb.supabase.co/functions/v1/activate",
 
   // Replace with PUBLIC KEY printed by: node scripts/generate-ed25519-keys.mjs
   // (Also paste the exact same public key inside electron/license.js)
-  PUBLIC_KEY_SPKI_B64: "REPLACE_WITH_YOUR_ED25519_PUBLIC_KEY_SPKI_BASE64",
+  PUBLIC_KEY_SPKI_B64: "MCowBQYDK2VwAyEAS8UrE7lH0B8Yo/pwnZzfvOq7oDNJlsMcU7mDMvMrUtM=",
 
   // Set to true for commercial builds to lock app until activated with a valid key.
   // Keep true in production!
