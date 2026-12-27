@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { loadState, saveState } from "./data/storage.js";
+import { checkSavedLicense } from "./utils/license.js";
 import { getUdhaarCount } from "./utils/ledger.js";
 import { formatMoney, uid } from "./utils/format.js";
 import { Sidebar } from "./components/Sidebar.jsx";
@@ -7,6 +8,7 @@ import { Topbar } from "./components/Topbar.jsx";
 import { Modal } from "./components/Modal.jsx";
 import { ToastStack } from "./components/Toast.jsx";
 import { WhatsAppModal } from "./components/WhatsAppModal.jsx";
+import { ActivationScreen } from "./components/ActivationScreen.jsx";
 import { Icon } from "./components/Icons.jsx";
 import { DashboardPage } from "./pages/DashboardPage.jsx";
 import { InvoicePage } from "./pages/InvoicePage.jsx";
@@ -19,6 +21,9 @@ import { BillsHistoryPage } from "./pages/BillsHistoryPage.jsx";
 import { SettingsPage } from "./pages/SettingsPage.jsx";
 
 export default function App() {
+  const [licenseChecked, setLicenseChecked] = useState(false);
+  const [licenseStatus, setLicenseStatus] = useState(null);
+
   const [state, setState] = useState(loadState);
   const [view, setView] = useState("dashboard");
   const [toasts, setToasts] = useState([]);
@@ -27,7 +32,19 @@ export default function App() {
   const [newItemCb, setNewItemCb] = useState(null);
   const [itemForm, setItemForm] = useState({ name: "", nameUr: "", buyPrice: "", sellPrice: "", unit: "kg", stock: 0, lowStock: 5, categoryId: "", supplierId: "" });
 
-  useEffect(() => { saveState(state); }, [state]);
+  useEffect(() => {
+    let active = true;
+    checkSavedLicense().then(status => {
+      if (!active) return;
+      setLicenseStatus(status);
+      setLicenseChecked(true);
+    });
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
+    if (licenseStatus?.valid) saveState(state);
+  }, [state, licenseStatus]);
 
   function onToast(msg, type = "ok") {
     const id = uid("t");
@@ -65,6 +82,29 @@ export default function App() {
     onToast("Item saved to stock", "ok");
   }
 
+  if (!licenseChecked) {
+    return (
+      <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <div className="glass" style={{ padding: "22px 28px", fontWeight: 700, color: "#1e3a8a" }}>
+          Verifying device license...
+        </div>
+      </div>
+    );
+  }
+
+  if (!licenseStatus?.valid) {
+    return (
+      <ActivationScreen
+        deviceId={licenseStatus?.deviceId || ""}
+        reason={licenseStatus?.reason || ""}
+        onActivated={status => {
+          setLicenseStatus(status);
+          onToast("Device activated! App now works 100% offline.", "ok");
+        }}
+      />
+    );
+  }
+
   return (
     <div className="shell">
       <Sidebar
@@ -95,7 +135,7 @@ export default function App() {
         {view === "utilities" && <UtilitiesPage state={state} onUpdateState={updateState} onToast={onToast} />}
         {view === "expenses" && <ExpensesPage state={state} onUpdateState={updateState} onToast={onToast} />}
         {view === "bills" && <BillsHistoryPage state={state} onOpenReceipt={setReceiptBill} onOpenWhatsApp={(c, b, bal) => setWaTarget({ c, b, bal })} />}
-        {view === "settings" && <SettingsPage state={state} onUpdateState={updateState} onToast={onToast} />}
+        {view === "settings" && <SettingsPage state={state} licenseStatus={licenseStatus} onUpdateState={updateState} onToast={onToast} />}
       </main>
 
       {newItemCb !== null && (

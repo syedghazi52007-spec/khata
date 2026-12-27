@@ -9,6 +9,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "desktop:dev": "electron .",
+    "gen:keys": "node scripts/generate-ed25519-keys.mjs",
     "build:win": "vite build && electron-builder --win nsis --publish never",
     "build:mac": "vite build && electron-builder --mac dmg --publish never",
     "build:linux": "vite build && electron-builder --linux AppImage --publish never"
@@ -29,6 +30,7 @@
   "build": {
     "appId": "com.khatapro.offline",
     "productName": "KhataPro Offline",
+    "asar": true,
     "directories": {
       "output": "release"
     },

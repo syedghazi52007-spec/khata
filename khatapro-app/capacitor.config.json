@@ -1,9 +1,0 @@
-{
-  "appId": "com.khatapro.offline",
-  "appName": "KhataPro Offline",
-  "webDir": "dist",
-  "bundledWebRuntime": false,
-  "android": {
-    "allowMixedContent": false
-  }
-}
