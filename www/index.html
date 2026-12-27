@@ -10,15 +10,15 @@
   <style>
     :root {
       /* Pure Blue & White 3D Glass Palette (zero orange) */
-      --bg-base: #eaf1f8;
-      --bg-grad-1: rgba(37, 99, 235, 0.08);
-      --bg-grad-2: rgba(96, 165, 250, 0.12);
-      --bg-grad-3: rgba(255, 255, 255, 0.9);
+      --bg-base: #dce8f6;
+      --bg-grad-1: rgba(37, 99, 235, 0.22);
+      --bg-grad-2: rgba(96, 165, 250, 0.26);
+      --bg-grad-3: rgba(186, 220, 255, 0.35);
 
-      --glass: rgba(255, 255, 255, 0.80);
-      --glass-strong: rgba(255, 255, 255, 0.92);
-      --glass-soft: rgba(241, 246, 253, 0.72);
-      --glass-border: rgba(255, 255, 255, 0.95);
+      --glass: rgba(255, 255, 255, 0.56);
+      --glass-strong: rgba(255, 255, 255, 0.72);
+      --glass-soft: rgba(255, 255, 255, 0.42);
+      --glass-border: rgba(255, 255, 255, 0.82);
       --line: rgba(148, 163, 184, 0.22);
       --line-strong: rgba(148, 163, 184, 0.34);
 
@@ -78,10 +78,11 @@
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
       background:
-        radial-gradient(900px 560px at 8% -4%, var(--bg-grad-2), transparent 60%),
-        radial-gradient(800px 520px at 96% 6%, var(--bg-grad-1), transparent 55%),
-        radial-gradient(700px 500px at 50% 100%, var(--bg-grad-3), transparent 65%),
-        var(--bg-base);
+        radial-gradient(680px 480px at 12% 8%, rgba(59, 130, 246, 0.24), transparent 62%),
+        radial-gradient(620px 460px at 88% 12%, rgba(96, 165, 250, 0.28), transparent 58%),
+        radial-gradient(580px 460px at 78% 82%, rgba(37, 99, 235, 0.16), transparent 60%),
+        radial-gradient(660px 500px at 22% 88%, rgba(191, 219, 254, 0.45), transparent 62%),
+        linear-gradient(135deg, #e7f0fb 0%, #d8e6f7 50%, #e4eefb 100%);
       background-attachment: fixed;
       overflow-x: hidden;
     }
@@ -107,8 +108,8 @@
       position: fixed;
       inset: 14px auto 14px 14px;
       background: var(--glass-strong);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(24px) saturate(165%);
+      -webkit-backdrop-filter: blur(24px) saturate(165%);
       border: 1px solid var(--glass-border);
       border-radius: var(--r-xl);
       box-shadow: var(--shadow-3d);
@@ -404,8 +405,8 @@
     /* Unified 3D Glass Surfaces */
     .glass {
       background: var(--glass);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
       border: 1px solid var(--glass-border);
       border-radius: var(--r-lg);
       box-shadow: var(--shadow-3d);
@@ -923,8 +924,8 @@
       right: 10px;
       bottom: 10px;
       background: rgba(255,255,255,0.92);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(24px) saturate(165%);
+      -webkit-backdrop-filter: blur(24px) saturate(165%);
       border: 1px solid #fff;
       border-radius: 20px;
       box-shadow: var(--shadow-modal);
@@ -1007,6 +1008,103 @@
       .modal { border: 0 !important; box-shadow: none !important; max-width: 100% !important; padding: 0 !important; }
       .receipt { border: 0 !important; }
     }
+
+    /* True All-Over Glassy Finish */
+    .shop-card-3d::before {
+      content: "";
+      position: absolute;
+      inset: -40% -20% auto -30%;
+      height: 110%;
+      transform: rotate(-14deg);
+      background: linear-gradient(180deg, rgba(255,255,255,0.30) 0%, rgba(255,255,255,0.06) 55%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .kpi-lite {
+      backdrop-filter: blur(20px) saturate(155%);
+      -webkit-backdrop-filter: blur(20px) saturate(155%);
+    }
+
+    .input, .select, .textarea {
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(12px) saturate(140%);
+      -webkit-backdrop-filter: blur(12px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04), 0 2px 6px rgba(30, 58, 138, 0.04);
+    }
+
+    .chip {
+      background: rgba(255, 255, 255, 0.56);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 3px 8px -4px rgba(30, 58, 138, 0.12);
+    }
+
+    .seg {
+      background: rgba(255, 255, 255, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+    }
+
+    .btn-icon {
+      background: rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .modal {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(26px) saturate(165%);
+      -webkit-backdrop-filter: blur(26px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+    }
+
+    .qa-tile {
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+    }
+
+    .btn-wa {
+      background: linear-gradient(145deg, #22c55e, #16a34a);
+      color: #fff;
+      box-shadow: 0 8px 18px -8px rgba(22, 163, 74, 0.52), inset 0 1px 0 rgba(255,255,255,0.32);
+    }
+
+    .btn-wa-soft {
+      background: rgba(220, 252, 231, 0.78);
+      color: #15803d;
+      border: 1px solid rgba(134, 239, 172, 0.75);
+      backdrop-filter: blur(10px);
+    }
+
+    .av-wa {
+      position: relative;
+    }
+    .av-wa-dot {
+      position: absolute;
+      right: -1px;
+      bottom: -1px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #16a34a;
+      color: #fff;
+      border: 2px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .av-wa-dot svg { width: 8px; height: 8px; }
+
   </style>
 </head>
 <body>
@@ -1093,7 +1191,8 @@
     trash: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>`,
     edit: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`,
     copy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
-    image: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`
+    image: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`,
+    whatsapp: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`
   };
 
   function uid(p) { return p + "_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
@@ -1199,7 +1298,8 @@
         currency: "Rs.",
         invoicePrefix: "INV",
         nextInvoiceNo: 1001,
-        lastBackupAt: null
+        lastBackupAt: null,
+        waTemplate: "Assalam-o-Alaikum {name}, {shop} se yaad-dihani: aapka pending khata balance {amount} hai. Meherbani kar ke jald clear kar dein. Shukriya!"
       },
       categories: [{ id: "cat_general", name: "General" }],
       suppliers: [],
@@ -1336,6 +1436,102 @@
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(() => toast(okMsg || "Copied", "ok")).catch(() => fallbackCopy(text, okMsg));
     } else fallbackCopy(text, okMsg);
+  }
+
+
+  function formatWaPhone(raw) {
+    let digits = String(raw || "").replace(/\D/g, "");
+    if (!digits) return "";
+    if (digits.startsWith("0092")) digits = digits.slice(2);
+    else if (digits.startsWith("0") && digits.length === 11) digits = "92" + digits.slice(1);
+    else if (digits.startsWith("3") && digits.length === 10) digits = "92" + digits;
+    return digits;
+  }
+
+  function buildWaMessage(template, c, bal, bill) {
+    const shop = state.settings.shopName || "My Shop";
+    const name = c ? c.name : (bill ? bill.customerName : "Customer");
+    const amt = bill ? fmt(bill.balanceDue) : fmt(bal);
+    const inv = bill ? bill.invoiceNo : "";
+    return String(template || "")
+      .replace(/\{name\}/g, name)
+      .replace(/\{shop\}/g, shop)
+      .replace(/\{amount\}/g, amt)
+      .replace(/\{invoice\}/g, inv);
+  }
+
+  function openWhatsAppModal(custId, billId) {
+    const b = billId ? state.bills.find(x => x.id === billId) : null;
+    const c = custId ? state.customers.find(x => x.id === custId) : (b && b.customerId ? state.customers.find(x => x.id === b.customerId) : null);
+    const name = c ? c.name : (b ? b.customerName : "Customer");
+    const rawPhone = c ? c.phone : (b ? b.customerPhone : "");
+    const bal = c ? getCustomerStats(c.id).balance : (b ? b.balanceDue : 0);
+
+    const tplPolite = state.settings.waTemplate || "Assalam-o-Alaikum {name}, {shop} se yaad-dihani: aapka pending khata balance {amount} hai. Meherbani kar ke jald clear kar dein. Shukriya!";
+    const tplUrgent = "Assalam-o-Alaikum {name}, aapka {shop} ka udhaar balance {amount} kafi time se pending hai. Baraye meherbani aaj clear karwa dein. Shukriya.";
+    const tplBill = b
+      ? `${state.settings.shopName} — Invoice ${b.invoiceNo} (${b.date})\nCustomer: ${name}\nTotal: ${fmt(b.total)}\nPaid: ${fmt(b.paid)}\nBalance Due: ${fmt(b.balanceDue)}\nShukriya!`
+      : tplPolite;
+
+    const initialMsg = b ? tplBill : buildWaMessage(tplPolite, c, bal, null);
+    const cleanPhone = formatWaPhone(rawPhone);
+
+    openModal(
+      `WhatsApp · ${name}`,
+      `<div class="stack">
+        <div class="field">
+          <label>WhatsApp Number (auto-formatted for Pakistan)</label>
+          <input class="input num" id="waPhoneInp" value="${esc(rawPhone)}" placeholder="03xx-xxxxxxx" oninput="window.KP.updateWaPreview()" />
+          <div class="tiny" id="waPhoneHint">${cleanPhone ? "Target: +" + cleanPhone : "Enter a valid phone number"}</div>
+        </div>
+        <div class="chips">
+          <button type="button" class="chip" id="waTpl1">Polite Reminder</button>
+          <button type="button" class="chip" id="waTpl2">Urgent Due</button>
+          ${b ? `<button type="button" class="chip" id="waTpl3">Bill Summary</button>` : ""}
+          <button type="button" class="chip" id="waTpl4">Clear / Custom</button>
+        </div>
+        <div class="field">
+          <label>Custom Message (edit freely before sending)</label>
+          <textarea class="textarea" id="waMsgText" style="min-height:115px;">${esc(initialMsg)}</textarea>
+        </div>
+        <label class="flex-gap" style="font-size:12px;color:var(--text-secondary);cursor:pointer;">
+          <input type="checkbox" id="waSaveTpl" /> Save this message as my default reminder template
+        </label>
+      </div>`,
+      `<button type="button" class="btn btn-glass btn-sm" id="waCopyBtn">${ICONS.copy} Copy</button>
+       <button type="button" class="btn btn-wa btn-sm" id="waSendBtn">${ICONS.whatsapp} Open WhatsApp</button>
+       <button type="button" class="btn btn-glass btn-sm" onclick="window.KP.closeModal()">Close</button>`
+    );
+
+    const setMsg = (m) => { document.getElementById("waMsgText").value = m; };
+    document.getElementById("waTpl1").addEventListener("click", () => setMsg(buildWaMessage(tplPolite, c, bal, b)));
+    document.getElementById("waTpl2").addEventListener("click", () => setMsg(buildWaMessage(tplUrgent, c, bal, b)));
+    if (b && document.getElementById("waTpl3")) document.getElementById("waTpl3").addEventListener("click", () => setMsg(tplBill));
+    document.getElementById("waTpl4").addEventListener("click", () => { setMsg(""); document.getElementById("waMsgText").focus(); });
+
+    document.getElementById("waCopyBtn").addEventListener("click", () => {
+      copyText(document.getElementById("waMsgText").value, "Message copied");
+    });
+
+    document.getElementById("waSendBtn").addEventListener("click", () => {
+      const ph = formatWaPhone(document.getElementById("waPhoneInp").value);
+      const msg = (document.getElementById("waMsgText").value || "").trim();
+      if (!ph || ph.length < 10) { toast("Enter a valid WhatsApp phone number", "err"); return; }
+      if (!msg) { toast("Write a message first", "err"); return; }
+      if (document.getElementById("waSaveTpl").checked) {
+        state.settings.waTemplate = msg;
+        saveState();
+      }
+      const url = `https://wa.me/${ph}?text=${encodeURIComponent(msg)}`;
+      const a = document.createElement("a");
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      toast("Opening WhatsApp...", "ok");
+    });
   }
 
   function fallbackCopy(text, okMsg) {
@@ -1623,7 +1819,7 @@
               <div class="avatar-row">
                 ${topUdhaar.map(({ c, bal }) => `
                   <button type="button" class="av-chip" onclick="window.KP.openReceivePayment('${c.id}')" title="${esc(c.name)} — ${fmt(bal)}">
-                    <div class="av-circle">${esc(initials(c.name))}</div>
+                    <div class="av-circle av-wa">${esc(initials(c.name))}<span class="av-wa-dot">${ICONS.whatsapp}</span></div>
                     <span class="av-name">${esc(c.name.split(" ")[0])}</span>
                   </button>`).join("")}
               </div>` : ""}
@@ -1890,6 +2086,7 @@
             <td class="td-r num">${fmt(st.totalPaid)}</td>
             <td class="td-r">${st.balance > 0 ? `<span class="pill pill-red num">${fmt(st.balance)}</span>` : `<span class="pill pill-blue">Clear</span>`}</td>
             <td class="td-r"><div class="actions">
+              ${st.balance > 0 ? `<button type="button" class="btn btn-wa-soft btn-sm" title="Send WhatsApp Reminder" onclick="window.KP.openWhatsAppModal('${c.id}')">${ICONS.whatsapp} WA</button>` : ""}
               ${st.balance > 0 ? `<button type="button" class="btn btn-soft btn-sm" onclick="window.KP.openReceivePayment('${c.id}')">Collect</button>` : ""}
               <button type="button" class="btn btn-glass btn-sm" onclick="window.KP.openCustomerLedger('${c.id}')">Khata</button>
               <button type="button" class="btn-icon" onclick="window.KP.openEditCustomer('${c.id}')">${ICONS.edit}</button>
@@ -2275,6 +2472,7 @@
             </div>
             <div class="field"><label>Address</label><input class="input" id="setAddress" value="${esc(s.address)}" /></div>
             <div class="field"><label>Invoice Prefix</label><input class="input" id="setPrefix" value="${esc(s.invoicePrefix)}" /></div>
+            <div class="field"><label>Default WhatsApp Reminder ({name}, {shop}, {amount})</label><textarea class="textarea" id="setWaTpl" style="min-height:68px;">${esc(s.waTemplate || "Assalam-o-Alaikum {name}, {shop} se yaad-dihani: aapka pending khata balance {amount} hai. Meherbani kar ke jald clear kar dein. Shukriya!")}</textarea></div>
             <div><button type="button" class="btn btn-primary" onclick="window.KP.saveSettings()">Save</button></div>
           </div>
         </div>
@@ -2361,7 +2559,7 @@
       <div class="sum-line total"><span>Total</span><span class="num">${fmt(b.total)}</span></div>
       <div class="sum-line"><span>Paid (${esc(b.paymentMode)})</span><span class="num">${fmt(b.paid)}</span></div>
       <div class="sum-line"><span>Due</span><span class="num fw-700 ${b.balanceDue > 0 ? "text-danger" : "text-blue"}">${fmt(b.balanceDue)}</span></div>
-    </div>`, `<button type="button" class="btn btn-glass btn-sm no-print" id="cpRec">${ICONS.copy} Copy</button>
+    </div>`, `<button type="button" class="btn btn-wa btn-sm no-print" onclick="window.KP.openWhatsAppModal('${b.customerId || ""}', '${b.id}')">${ICONS.whatsapp} WhatsApp</button><button type="button" class="btn btn-glass btn-sm no-print" id="cpRec">${ICONS.copy} Copy</button>
     <button type="button" class="btn btn-primary btn-sm no-print" onclick="window.print()">${ICONS.printer} Print</button>
     <button type="button" class="btn btn-glass btn-sm no-print" onclick="window.KP.closeModal()">Close</button>`);
     document.getElementById("cpRec").addEventListener("click", () => copyText(text, "Receipt copied"));
@@ -2408,7 +2606,6 @@
       ...st.bills.map(b => ({ date: b.date, label: b.invoiceNo, debit: b.total, credit: b.paid })),
       ...st.payments.map(p => ({ date: p.date, label: "Payment · " + p.mode, debit: 0, credit: p.amount }))
     ].sort((a, b) => b.date.localeCompare(a.date));
-    const msg = `Assalam-o-Alaikum ${c.name}, ${state.settings.shopName} khata balance: ${fmt(st.balance)}. Shukriya!`;
     openModal(c.name, `<div class="kpi-strip">
       <div class="kpi-lite"><div class="tiny">Billed</div><div class="fw-700 num">${fmt(st.totalBilled)}</div></div>
       <div class="kpi-lite"><div class="tiny">Paid</div><div class="fw-700 num">${fmt(st.totalPaid)}</div></div>
@@ -2416,8 +2613,7 @@
     </div>
     <div class="table-wrap"><table style="min-width:400px;"><thead><tr><th>Date</th><th>Entry</th><th class="td-r">Bill</th><th class="td-r">Paid</th></tr></thead>
     <tbody>${txns.map(t => `<tr><td class="num">${esc(t.date)}</td><td>${esc(t.label)}</td><td class="td-r num">${t.debit ? fmt(t.debit) : "—"}</td><td class="td-r num">${t.credit ? fmt(t.credit) : "—"}</td></tr>`).join("")}</tbody></table></div>`,
-    `${st.balance > 0 ? `<button type="button" class="btn btn-glass btn-sm" id="cpRem">${ICONS.copy} Reminder</button><button type="button" class="btn btn-primary btn-sm" onclick="window.KP.openReceivePayment('${c.id}')">Collect</button>` : ""}<button type="button" class="btn btn-glass btn-sm" onclick="window.KP.closeModal()">Close</button>`, true);
-    const rb = document.getElementById("cpRem"); if (rb) rb.addEventListener("click", () => copyText(msg, "Reminder copied"));
+    `<button type="button" class="btn btn-wa btn-sm" onclick="window.KP.openWhatsAppModal('${c.id}')">${ICONS.whatsapp} WhatsApp</button>${st.balance > 0 ? `<button type="button" class="btn btn-primary btn-sm" onclick="window.KP.openReceivePayment('${c.id}')">Collect</button>` : ""}<button type="button" class="btn btn-glass btn-sm" onclick="window.KP.closeModal()">Close</button>`, true);
   }
 
   function openQuickPayment() {
@@ -2641,6 +2837,12 @@
     clearCart() { ui.posCart = []; renderPos(); },
     saveBill,
     openReceipt,
+    openWhatsAppModal,
+    updateWaPreview() {
+      const ph = formatWaPhone(document.getElementById("waPhoneInp")?.value || "");
+      const el = document.getElementById("waPhoneHint");
+      if (el) el.textContent = ph ? "Target: +" + ph : "Enter a valid phone number";
+    },
     setCustTab(t) { ui.custTab = t; renderCustomers(); },
     setCustSearch(v) { ui.custSearch = v; renderCustomers(); },
     openAddCustomer, saveNewCustomer, openEditCustomer, updateCustomer, openCustomerLedger, openQuickPayment, openReceivePayment, savePayment,
@@ -2723,6 +2925,7 @@
       state.settings.currency = (document.getElementById("setCurrency").value || "Rs.").trim();
       state.settings.address = (document.getElementById("setAddress").value || "").trim();
       state.settings.invoicePrefix = (document.getElementById("setPrefix").value || "INV").trim().toUpperCase();
+      if (document.getElementById("setWaTpl")) state.settings.waTemplate = document.getElementById("setWaTpl").value.trim();
       saveState(); toast("Saved", "ok"); renderAll();
     },
     exportJsonBackup() {
